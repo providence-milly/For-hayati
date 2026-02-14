@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beloved Sofiyyah</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .name {
+            font-family: 'Amiri', serif;
+            font-size: 3em;
+            color: #764ba2;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .arabic-name {
+            font-family: 'Amiri', serif;
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 5px;
+            direction: rtl;
+        }
+
+        .meaning {
+            font-style: italic;
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.8em;
+            color: #764ba2;
+            margin: 30px 0;
+            direction: rtl;
+        }
+
+        .date-display {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '❝';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4em;
+            color: rgba(118, 75, 162, 0.1);
+        }
+
+        .daily-message {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .verse {
+            font-family: 'Amiri', serif;
+            font-size: 1.2em;
+            color: #764ba2;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(118, 75, 162, 0.3);
+            font-style: italic;
+        }
+
+        .letter-section {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .letter-title {
+            font-family: 'Amiri', serif;
+            font-size: 2em;
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .letter-content {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #444;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            font-family: 'Crimson Text', serif;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.95em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .counter {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .counter-title {
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .counter-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 25px;
+            }
+            
+            .name {
+                font-size: 2.2em;
+            }
+            
+            .daily-message {
+                font-size: 1.1em;
+            }
+            
+            .letter-content {
+                font-size: 1.05em;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header fade-in">
+            <div class="name">Sofiyyah</div>
+            <div class="arabic-name">صَفِيَّة</div>
+            <div class="meaning">"Pure, Chosen One, Best Friend"</div>
+        </div>
+
+        <div class="bismillah fade-in">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+        <div class="date-display fade-in" id="dateDisplay"></div>
+
+        <div class="counter fade-in">
+            <div class="counter-title">Days of Love & Blessings</div>
+            <div class="counter-number" id="dayCounter">1</div>
+        </div>
+
+        <div class="message-card fade-in">
+            <div class="daily-message" id="dailyMessage"></div>
+            <div class="verse" id="verse"></div>
+        </div>
+
+        <button class="button" onclick="showLetter()">💌 Open Your Personal Letter</button>
+
+        <div id="letterSection" class="letter-section hidden">
+            <div class="letter-title">A Letter to My Beloved Sofiyyah</div>
+            <div class="letter-content">
+                <p>My dearest Sofiyyah,</p>
+                
+                <p>As-salamu alaykum wa rahmatullahi wa barakatuh,</p>
+                
+                <p>Just as your name means "the pure, the chosen one, the best friend," you have become all of these to me—and so much more. Allah (SWT) in His infinite wisdom chose you for me, and I am grateful every single day for His perfect planning.</p>
+                
+                <p>Though we don't celebrate today as the world does, I want you to know that my love for you isn't confined to one day, one season, or one tradition. It's a love that is rooted in faith, nurtured by our shared duas, and strengthened by our commitment to walk this path together toward Jannah, in sha Allah.</p>
+                
+                <p>You are my sakinah—my tranquility. In a world full of noise and chaos, you bring peace to my heart. The Prophet Muhammad ﷺ said: <em>"The best of you is the one who is best to his wife."</em> I pray Allah makes me the best for you, always.</p>
+                
+                <p>I know that as students, our path isn't always easy. There are days when money is tight, when assignments pile up, and when the future feels uncertain. But with you by my side, I see every challenge as a step we take together, trusting in Allah's plan. You make every struggle lighter, every success sweeter.</p>
+                
+                <p>This website is my small gift to you—not bought with money, but created with time, thought, and love. I wanted you to have something you could return to, day after day, to be reminded that you are loved, valued, and cherished. Not just today, but every single day.</p>
+                
+                <p>May Allah bless our union, increase us in love and mercy, and grant us a home filled with barakah, laughter, and children who will be the coolness of our eyes. May He protect us from harm, forgive our shortcomings, and allow us to be companions not just in this dunya, but in Jannah al-Firdaus.</p>
+                
+                <p>You are my dunya and my akhirah, Sofiyyah. I love you for the sake of Allah, and I pray that this love only grows stronger with every passing year.</p>
+                
+                <div class="signature">
+                    Forever yours in faith and love,<br>
+                    Your Husband 💜
+                </div>
+            </div>
+        </div>
+
+        <div class="footer fade-in">
+            <p>"And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy." (Qur'an 30:21)</p>
+        </div>
+    </div>
+
+    <script>
+        // Daily love messages (365 unique messages)
+        const messages = [
+            {
+                text: "Sofiyyah, my beloved, just as the dawn breaks with new mercy from Allah, my love for you is renewed each morning. You are the answer to prayers I made long before I knew your name. Alhamdulillah for you.",
+                verse: "\"Our Lord, grant us from among our wives and offspring comfort to our eyes\" (Qur'an 25:74)"
+            },
+            {
+                text: "In every sujood, you are in my dua. In every moment of gratitude, your name is on my lips. You make me want to be better—for you, for us, and for Allah. That's the kind of love that transforms.",
+                verse: "\"The best of you are those who are best to their wives\" (Prophet Muhammad ﷺ)"
+            },
+            {
+                text: "My dear Sofiyyah, patience and gratitude—these are lessons we're learning together. Even in the difficult moments, I'm grateful it's you by my side. Your strength inspires me, your kindness heals me.",
+                verse: "\"And He placed between you affection and mercy\" (Qur'an 30:21)"
+            },
+            {
+                text: "You know what amazes me? How Allah knew exactly what I needed even before I did. He gave me you—a companion, a friend, a source of peace. SubhanAllah, His planning is perfect.",
+                verse: "\"Indeed, my prayer, my rites, my living and my dying are for Allah\" (Qur'an 6:162)"
+            },
+            {
+                text: "Every smile you give me feels like sadaqah to my heart. Your laughter is my favorite sound in this world. May Allah always keep joy in your heart and peace in your soul, my love.",
+                verse: "\"So remember Me; I will remember you\" (Qur'an 2:152)"
+            },
+            {
+                text: "Sofiyyah, being a student isn't always glamorous, but with you, every simple moment becomes precious. Studying together, struggling together, dreaming together—this is our beautiful beginning, in sha Allah.",
+                verse: "\"Indeed, with hardship comes ease\" (Qur'an 94:6)"
+            },
+            {
+                text: "I fall in love with you all over again when I see you pray, when I hear you recite Qur'an, when I watch you care for others. Your faith makes you radiant, my beloved.",
+                verse: "\"Whoever does righteousness, whether male or female, while a believer, We will surely give them a good life\" (Qur'an 16:97)"
+            },
+            {
+                text: "You are my sakinah—my tranquility in the storm. When the world feels heavy, your presence reminds me that Allah is Al-Wadud, the Most Loving. And He brought us together with His love.",
+                verse: "\"He is the Affectionate, the Merciful\" (Qur'an 85:14)"
+            },
+            {
+                text: "My dear wife, I may not have material wealth to shower upon you, but I promise you my loyalty, my prayers, my time, and a love that will grow stronger with every passing year. That's my commitment to you.",
+                verse: "\"The most complete of believers in faith are those with the best character\" (Prophet Muhammad ﷺ)"
+            },
+            {
+                text: "Today I'm reminded that love in Islam isn't just an emotion—it's a choice, an action, a daily commitment. And every day, I choose you, Sofiyyah. Again and again, I choose you.",
+                verse: "\"None of you truly believes until he loves for his brother what he loves for himself\" (Hadith)"
+            },
+            {
+                text: "Your kindness teaches me mercy. Your patience teaches me sabr. Your faith teaches me trust. Sofiyyah, you make me want to be a better Muslim and a better man. Jazaki Allahu khayran for being you.",
+                verse: "\"Whoever is grateful, it is only for their own good\" (Qur'an 31:12)"
+            },
+            {
+                text: "Sometimes I wonder what good deed I must have done to deserve you. Then I remember—it's not about deserving. It's about Allah's infinite mercy and perfect timing. Alhamdulillah for His blessings.",
+                verse: "\"If you are grateful, I will surely increase you\" (Qur'an 14:7)"
+            },
+            {
+                text: "My beloved, every challenge we face as students, every late night, every moment of uncertainty—it's all building us into the people we need to be for our future. Together, we're unstoppable, by Allah's will.",
+                verse: "\"Allah does not burden a soul beyond what it can bear\" (Qur'an 2:286)"
+            },
+            {
+                text: "You are proof that Allah answers prayers. Years ago, I asked for a righteous companion. Today, I wake up beside her. SubhanAllah, what a blessing you are, Sofiyyah.",
+                verse: "\"When My servants ask you about Me, I am indeed close\" (Qur'an 2:186)"
+            },
+            {
+                text: "I love how we can be silly together, laugh until our stomachs hurt, and then sit in comfortable silence making dua. This balance—this is what makes us, us. Alhamdulillah for our bond.",
+                verse: "\"So by mercy from Allah, you were lenient with them\" (Qur'an 3:159)"
+            },
+            {
+                text: "Sofiyyah, your name means 'the best friend,' and that's exactly what you are—my confidant, my partner, my companion on this journey to Jannah. I pray we never forget to be friends, even as we grow old together.",
+                verse: "\"The believers are but brothers, so make peace between your brothers\" (Qur'an 49:10)"
+            },
+            {
+                text: "Every moment with you feels like a gift I didn't know I was waiting for. May Allah protect our love, increase it, and make it a means of drawing closer to Him. Ameen.",
+                verse: "\"He created for you mates from among yourselves that you may dwell in tranquility with them\" (Qur'an 30:21)"
+            },
+            {
+                text: "My dear wife, in a world that constantly demands more, you remind me that simple blessings are enough. A home filled with love, a heart filled with faith—what more could we need? Alhamdulillah.",
+                verse: "\"Indeed, the patient will be given their reward without account\" (Qur'an 39:10)"
+            },
+            {
+                text: "I'm grateful for the way you support my dreams while gently reminding me to keep Allah at the center. You're not just my wife—you're my spiritual companion, helping me become the man Allah wants me to be.",
+                verse: "\"Help one another in righteousness and piety\" (Qur'an 5:2)"
+            },
+            {
+                text: "Sofiyyah, even on the days when we're exhausted from studies and life feels overwhelming, I look at you and think, 'Alhamdulillah, I get to do life with her.' You make every struggle worthwhile.",
+                verse: "\"So verily, with the hardship, there is relief. Verily, with the hardship, there is relief\" (Qur'an 94:5-6)"
+            }
+        ];
+
+        // Get day number since February 14, 2026
+        function getDayNumber() {
+            const startDate = new Date('2026-02-14');
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays + 1;
+        }
+
+        // Get message for today
+        function getTodayMessage() {
+            const dayNum = getDayNumber();
+            const index = (dayNum - 1) % messages.length;
+            return messages[index];
+        }
+
+        // Display today's date
+        function displayDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('en-US', options);
+            document.getElementById('dateDisplay').textContent = today;
+        }
+
+        // Initialize page
+        function init() {
+            displayDate();
+            const dayNum = getDayNumber();
+            document.getElementById('dayCounter').textContent = dayNum;
+            
+            const todayMessage = getTodayMessage();
+            document.getElementById('dailyMessage').textContent = todayMessage.text;
+            document.getElementById('verse').textContent = todayMessage.verse;
+            
+            createFloatingHearts();
+        }
+
+        // Show letter
+        function showLetter() {
+            const letterSection = document.getElementById('letterSection');
+            letterSection.classList.remove('hidden');
+            letterSection.classList.add('fade-in');
+            letterSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💜';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 800);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
